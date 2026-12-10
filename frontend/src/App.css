@@ -89,21 +89,6 @@ input {
   font-size: 14px;
 }
 
-.staff-button {
-  padding: 10px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--blanco);
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.staff-button:hover {
-  background: var(--blanco);
-  color: var(--vino);
-}
-
 .navigation {
   background: var(--blanco);
   border-bottom: 1px solid var(--gris-borde);
@@ -446,11 +431,6 @@ input {
     font-size: 23px;
   }
 
-  .staff-button {
-    padding: 8px 10px;
-    font-size: 12px;
-  }
-
   .nav-content {
     padding: 13px 0;
     overflow-x: auto;
@@ -729,4 +709,20 @@ input {
     padding: 22px;
   }
 }
+
+:root {
+  --vino: #681d36;
+  --vino-oscuro: #4d172a;
+  --dorado: #c3a16a;
+  --dorado-claro: #d8c29b;
+  --petroleo: #244847;
+  --verde: #3b7466;
+}
+
+.topbar { background: var(--vino); border-bottom-color: var(--dorado); }
+.hero h1 span, .eyebrow { color: #a52f4d; }
+.secondary-button { color: var(--petroleo); border-color: var(--petroleo); }
+.step-number { background: var(--petroleo); }
+.step-card::before { background: var(--dorado); }
+.footer { background: var(--petroleo); border-top-color: var(--dorado); }
 

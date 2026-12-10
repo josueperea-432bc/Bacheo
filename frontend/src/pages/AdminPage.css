@@ -328,6 +328,75 @@
   color: #666666;
 }
 
+/* Resumen de reportes: jerarquía clara y lectura rápida */
+.admin-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "total total total"
+    "reportados pendientes atendidos";
+  gap: 16px;
+}
+
+.admin-stats article {
+  position: relative;
+  min-height: 142px;
+  padding: 22px 24px;
+  border-top: 0;
+  border-left: 5px solid #681d36;
+  border-radius: 4px;
+  box-shadow: 0 8px 22px rgba(38, 44, 43, .07);
+}
+
+.admin-stats article::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .75;
+}
+
+.admin-stat-reportados { grid-area: reportados; border-left-color: #a52f4d !important; color: #a52f4d; }
+.admin-stat-pendientes { grid-area: pendientes; border-left-color: #c3a16a !important; color: #87672f; }
+.admin-stat-atendidos { grid-area: atendidos; border-left-color: #3b7466 !important; color: #3b7466; }
+.admin-stat-total { grid-area: total; min-height: 120px !important; border-left-color: #244847 !important; background: #f3eee5 !important; color: #244847 !important; }
+
+.admin-stats article span { color: #4f5956; }
+.admin-stat-total span, .admin-stat-total small { color: #244847 !important; }
+.admin-stats article strong { margin: 7px 0 4px; color: #273735; font-size: 38px; line-height: 1; }
+.admin-stat-total strong { color: #244847 !important; font-size: 44px; }
+.admin-stats small { color: #5b6470; }
+
+@media (max-width: 950px) {
+  .admin-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "total total total" "reportados pendientes atendidos"; }
+}
+
+@media (max-width: 600px) {
+  .admin-stats { grid-template-columns: 1fr; grid-template-areas: "total" "reportados" "pendientes" "atendidos"; }
+  .admin-stats article { min-height: 125px; }
+}
+
+/* El total usa una superficie clara para conservar el contraste en todas las pantallas. */
+.admin-stat-total {
+  background: #f3eee5 !important;
+  border-left-color: #244847 !important;
+  color: #244847 !important;
+}
+
+.admin-stat-total > span,
+.admin-stat-total strong,
+.admin-stat-total small,
+.admin-stat-total .admin-indicador-descripcion {
+  color: #244847 !important;
+}
+
+.admin-stat-total strong {
+  font-weight: 700;
+}
+
 .reports-table-wrapper {
   margin-top: 25px;
   overflow-x: auto;

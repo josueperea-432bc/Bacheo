@@ -29,26 +29,27 @@ export class CuadrillasController {
       CuadrillasService,
   ) {}
 
-  private validarGestor(
+  private validarAdministrador(
     request: Request & {
       user?: UsuarioToken;
     },
   ) {
-    const rol =
-      request.user?.rol;
-
-    if (
-      rol !== 'Administrador' &&
-      rol !== 'Revisor'
-    ) {
+    if (request.user?.rol !== 'Administrador') {
       throw new ForbiddenException(
-        'No tienes permisos para administrar cuadrillas.',
+        'Solo un administrador puede administrar cuadrillas.',
       );
     }
   }
 
   @Get()
-  listar() {
+  listar(
+    @Req()
+    request: Request & {
+      user?: UsuarioToken;
+    },
+  ) {
+    this.validarAdministrador(request);
+
     return this.cuadrillasService.listar();
   }
 
@@ -66,7 +67,7 @@ export class CuadrillasController {
       telefono?: string;
     },
   ) {
-    this.validarGestor(request);
+    this.validarAdministrador(request);
 
     return this.cuadrillasService.crear(
       datos,
@@ -93,7 +94,7 @@ export class CuadrillasController {
       telefono?: string;
     },
   ) {
-    this.validarGestor(request);
+    this.validarAdministrador(request);
 
     return this.cuadrillasService.actualizar(
       id,
@@ -114,7 +115,7 @@ export class CuadrillasController {
     )
     id: number,
   ) {
-    this.validarGestor(request);
+    this.validarAdministrador(request);
 
     return this.cuadrillasService.darDeBaja(
       id,

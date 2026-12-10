@@ -145,10 +145,8 @@ export default function AccesoPersonal() {
           {!sesion ? (
             <>
               <div className="login-header">
-                <span className="login-symbol">SV</span>
-
                 <div>
-                  <p>Portal de gestión</p>
+                  <p>Área privada</p>
                   <h3>Iniciar sesión</h3>
                 </div>
               </div>

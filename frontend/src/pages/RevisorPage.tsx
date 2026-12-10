@@ -9,7 +9,6 @@ import {
 } from 'react-router-dom';
 import { API_URL } from '../config';
 import { textoAfectacion } from '../utils/afectacion';
-import GestionCuadrillasRevisor from '../components/GestionCuadrillasRevisor';
 import './RevisorPage.css';
 
 type EstadoReporte =
@@ -490,8 +489,6 @@ export default function RevisorPage() {
         </div>
       </header>
 
-            <GestionCuadrillasRevisor />
-
       <main className="review-layout">
         <aside className="review-inbox">
           <div className="review-inbox-header">
@@ -521,7 +518,7 @@ export default function RevisorPage() {
               }
             >
               <span>
-                Por revisar
+                POR REVISAR
               </span>
 
               <strong>
@@ -543,7 +540,7 @@ export default function RevisorPage() {
               }
             >
               <span>
-                En reparación
+                EN PROCESO
               </span>
 
               <strong>
@@ -565,7 +562,7 @@ export default function RevisorPage() {
               }
             >
               <span>
-                Atendidos
+                COMPLETADOS
               </span>
 
               <strong>
@@ -687,28 +684,6 @@ export default function RevisorPage() {
                   </h1>
                 </div>
 
-                <div className="review-title-badges">
-                  <span
-                    className={`review-state state-${seleccionado.estado
-                      .toLowerCase()
-                      .replace(
-                        ' ',
-                        '-',
-                      )}`}
-                  >
-                    {
-                      seleccionado.estado
-                    }
-                  </span>
-
-                  <span
-                    className={`review-severity severity-${seleccionado.severidad.toLowerCase()}`}
-                  >
-                    {
-                      seleccionado.severidad
-                    }
-                  </span>
-                </div>
               </div>
 
               <div className="review-grid">

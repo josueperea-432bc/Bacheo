@@ -183,6 +183,11 @@ export class ReportesController {
   @Patch(':id/cuadrilla')
   @UseGuards(AuthGuard)
   asignarCuadrilla(
+    @Req()
+    request: Request & {
+      user?: UsuarioToken;
+    },
+
     @Param(
       'id',
       ParseIntPipe,
@@ -194,6 +199,12 @@ export class ReportesController {
       cuadrillaId: number;
     },
   ) {
+    if (request.user?.rol !== 'Administrador') {
+      throw new ForbiddenException(
+        'Solo un administrador puede asignar cuadrillas.',
+      );
+    }
+
     if (
       !datos.cuadrillaId ||
       Number.isNaN(

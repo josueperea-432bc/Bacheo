@@ -1361,8 +1361,8 @@ export default function AdminPage() {
                 </div>
               </section>
 
-              <section className="admin-stats">
-                <article>
+              <section className="admin-stats" aria-label="Resumen de reportes">
+                <article className="admin-stat admin-stat-reportados">
                   <span>Reportados</span>
                   <strong>
                     {estadisticas.reportados}
@@ -1372,7 +1372,7 @@ export default function AdminPage() {
                   </small>
                 </article>
 
-                <article>
+                <article className="admin-stat admin-stat-pendientes">
                   <span>Pendientes</span>
                   <strong>
                     {estadisticas.proceso}
@@ -1382,7 +1382,7 @@ export default function AdminPage() {
                   </small>
                 </article>
 
-                <article>
+                <article className="admin-stat admin-stat-atendidos">
                   <span>Atendidos</span>
                   <strong>
                     {estadisticas.atendidos}
@@ -1392,7 +1392,7 @@ export default function AdminPage() {
                   </small>
                 </article>
 
-                <article>
+                <article className="admin-stat admin-stat-total">
                   <span>Total de reportes</span>
                   <strong>
                     {estadisticas.total}

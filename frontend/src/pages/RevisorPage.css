@@ -201,35 +201,6 @@
   font-size: 36px;
 }
 
-.review-title-badges {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.review-severity,
-.review-state {
-  padding: 8px 14px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.state-reportado {
-  background: #faf2dc;
-  color: #80601d;
-}
-
-.state-en-proceso {
-  background: #e9edf7;
-  color: #3d5188;
-}
-
-.state-atendido {
-  background: #e7f2ef;
-  color: #235b4e;
-}
-
 .review-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -544,10 +515,6 @@
   .review-title {
     align-items: flex-start;
     flex-direction: column;
-  }
-
-  .review-title-badges {
-    flex-wrap: wrap;
   }
 
   .review-header {
